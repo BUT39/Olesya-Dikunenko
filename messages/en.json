@@ -1,0 +1,116 @@
+{
+  "nav": {
+    "works": "Works",
+    "services": "Services",
+    "about": "About",
+    "resume": "Resume",
+    "contact": "Contact",
+    "letsTalk": "Let's talk"
+  },
+  "hero": {
+    "role": "UX/UI Designer",
+    "name": "Olesya Dikunenko",
+    "line1": "designing",
+    "line2a": "digital",
+    "line2b": "experiences",
+    "viewWork": "View my work",
+    "viewResume": "View resume"
+  },
+  "works": {
+    "label": "Selected works",
+    "viewAll": "View all projects",
+    "titleStart": "A",
+    "titleAccent": "few",
+    "titleEnd": "projects",
+    "viewCase": "View case",
+    "kolo": {
+      "title": "Kolo — Event Discovery Platform",
+      "type": "UX/UI Design · Digital Product",
+      "text": "A social event discovery platform that helps users explore local activities, save favorites and connect with like-minded people.",
+      "skills": "Competitor research · User flows · Prototyping"
+    },
+    "foxtrot": {
+      "title": "Foxtrot — Merch Landing Page",
+      "type": "Merch · Brand Experience",
+      "text": "A playful landing page concept for Foxtrot merch, bringing together the Foxy character, product selection and an interactive phrase generator to create a distinctive brand experience.",
+      "skills": "Visual Storytelling · Interaction Design · UI Design",
+      "feedbackTitle": "Creative Director Feedback",
+      "feedbackSub": "Positive video testimonial from Foxtrot"
+    },
+    "oldLion": {
+      "title": "The Old Lion — Reader Community",
+      "type": "UX/UI Design · Responsive Web Design",
+      "text": "A landing page concept for a reader community by The Old Lion, bringing together book discovery, shared reading experiences and a sense of community.",
+      "skills": "Visual Storytelling · UI Design · Design Concept",
+      "feedbackTitle": "Head of E-commerce Feedback",
+      "feedbackSub": "Positive video testimonial from The Old Lion"
+    },
+    "lillo": {
+      "title": "Lillo Cucina Italiana — Website Redesign",
+      "type": "Web Design · Responsive Design",
+      "text": "A website redesign concept for a Brooklyn-based Italian restaurant, featuring a warm visual style, intuitive navigation and an engaging menu. Responsive layouts adapt the design for desktop, tablet and mobile.",
+      "skills": "Competitor Research · Visual Concept · UI Design"
+    }
+  },
+  "services": {
+    "label": "Services",
+    "titleStart": "What",
+    "titleAccent": "I",
+    "titleEnd": "do",
+    "web": {
+      "title": "Website Design",
+      "text": "Landing Pages · Multi-page Websites · Responsive"
+    },
+    "redesign": {
+      "title": "Website Redesign",
+      "text": "Modern UI Update · Improved UX · Visual Refresh"
+    },
+    "app": {
+      "title": "Mobile App Design",
+      "text": "App Structure · UI Design · Interactive Prototype"
+    },
+    "collabTitle": "Flexible collaboration",
+    "collabTags": "Individual tasks · Full projects · Long-term collaboration"
+  },
+  "about": {
+    "label": "About me",
+    "titleStart": "I’m Olesya,",
+    "titleAccent": "a designer",
+    "p1": "I believe good design starts with a strong concept.",
+    "p2": "For me, a digital product is more than just a visual presentation. It should be a working tool where business goals, user needs and visual design work together.",
+    "link": "Learn more about me"
+  },
+  "contact": {
+    "label": "Let’s connect",
+    "titleStart": "Make",
+    "titleAccent": "it",
+    "titleEnd": "work",
+    "text": "Open to full-time and freelance UX/UI roles. Based in Bulgaria. Available worldwide.",
+    "find": "Find me here",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "type": "Project type",
+      "message": "Message",
+      "send": "Send request"
+    },
+    "types": [
+      "Full-time position",
+      "Freelance project",
+      "Collaboration",
+      "Other"
+    ]
+  },
+  "footer": {
+    "role": "UX/UI Designer",
+    "exploreTitle": "EXPLORE",
+    "works": "WORKS",
+    "services": "SERVICES",
+    "about": "ABOUT",
+    "resume": "RESUME",
+    "contact": "CONTACT",
+    "elsewhereTitle": "ELSEWHERE",
+    "backToTop": "BACK TO TOP",
+    "copyright": "© 2026 All rights reserved."
+  }
+}

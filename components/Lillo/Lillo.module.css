@@ -1,0 +1,74 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 27px;
+  padding: 6px 0 0;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 113px;
+  padding-left: 13px;
+}
+:lang(uk) .info {
+  margin-right: -42px;
+}
+
+.layer {
+  position: absolute;
+  max-width: none;
+  transition: transform 0.5s ease;
+}
+
+.layerTop {
+  left: 132px;
+  top: 4px;
+}
+
+.layerBottom {
+  left: 99px;
+  top: 270px;
+}
+
+.stage .badge {
+  transform: rotate(10deg);
+}
+.number {
+  padding-right: 92px;
+}
+
+@media (hover: hover) {
+  .stage:hover .layerTop {
+    transform: translate(7px) rotate(2deg);
+  }
+
+  .stage:hover .layerBottom {
+    transform: translateX(-20px) rotate(-2deg);
+  }
+
+  .stage:hover .badge {
+    transform: rotate(0deg);
+  }
+}
+
+li.last::after {
+  display: none;
+}
+@media (max-width: 768px) {
+  .card {
+    display: block;
+    padding: 0;
+  }
+
+  .info,
+  :lang(uk) .info {
+    margin: 16.37px 0 0;
+    padding: 0;
+  }
+
+  .number {
+    padding-right: 0;
+  }
+}

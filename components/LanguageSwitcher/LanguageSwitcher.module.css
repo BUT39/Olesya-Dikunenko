@@ -1,0 +1,50 @@
+.switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 33px;
+  height: 27px;
+  padding: 0 3px;
+  border: none;
+  border-radius: 2px;
+  background-color: transparent;
+  font-family: var(--font-family);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+.btn:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: -5px; /* Половина від gap: 9px */
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 25px;
+  background: linear-gradient(
+    180deg,
+    rgba(169, 157, 143, 0) 0%,
+    var(--line) 25%,
+    var(--line) 75%,
+    rgba(169, 157, 143, 0) 100%
+  );
+}
+.btn:hover:not(.active) {
+  color: var(--orange-text);
+}
+.active {
+  background-color: var(--orange-action);
+  color: var(--white);
+}

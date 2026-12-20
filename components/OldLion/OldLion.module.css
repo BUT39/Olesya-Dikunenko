@@ -1,0 +1,62 @@
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 85.7px;
+  padding: 14px 0 31px;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 60px;
+}
+
+/* ---------- ілюстрація: у спокої нахилена, при наведенні рівна ---------- */
+
+.layer {
+  position: absolute;
+  max-width: none;
+  transition: transform 0.5s ease;
+}
+
+.layerTop {
+  left: 148px;
+  top: 33px;
+  transform: rotate(8deg);
+}
+
+.layerBottom {
+  left: 138px;
+  top: 233px;
+  transform: rotate(-8deg);
+}
+
+.stage .badge {
+  transform: rotate(-10deg);
+}
+
+@media (hover: hover) {
+  .stage:hover .layerTop {
+    transform: translateY(-17px) rotate(0deg);
+  }
+
+  .stage:hover .layerBottom {
+    transform: translateY(22px) rotate(0deg);
+  }
+
+  .stage:hover .badge {
+    transform: rotate(0deg);
+  }
+}
+@media (max-width: 768px) {
+  .card {
+    display: block;
+    padding: 0;
+  }
+
+  .info {
+    margin: 16.37px 0 0;
+  }
+}

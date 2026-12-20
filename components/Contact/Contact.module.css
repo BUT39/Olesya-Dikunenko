@@ -1,0 +1,151 @@
+.contact {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 762px;
+  column-gap: 64px;
+  align-items: start;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 64px 78px;
+}
+.contact::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(169, 157, 143, 0) 0%,
+    rgba(169, 157, 143, 0.55) 15%,
+    rgba(169, 157, 143, 0.55) 85%,
+    rgba(169, 157, 143, 0)
+  );
+}
+.label,
+.find {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
+
+.title {
+  margin: 16px 0 16px;
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.accent {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  color: var(--orange-action);
+}
+
+.dot {
+  font-family: "Manuale", serif;
+  color: var(--orange-brand);
+}
+
+.text {
+  margin: 0 0 32px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.links {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  color: var(--text);
+}
+
+.links a:hover {
+  color: var(--orange-brand);
+}
+
+/* ---------- форма ---------- */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 24px;
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field {
+  width: 100%;
+  padding: 16px 24px;
+  border: 1px solid #f2c5b0;
+  border-radius: 24px;
+  background-color: #fff;
+  font: inherit;
+  font-size: 20px;
+  color: var(--text);
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--orange-brand);
+}
+
+select.field {
+  appearance: none;
+}
+
+.textarea {
+  min-height: 190px;
+  resize: vertical;
+}
+
+.send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 16px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--orange-action);
+  color: #fff;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.send:hover {
+  background-color: var(--orange-brand);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

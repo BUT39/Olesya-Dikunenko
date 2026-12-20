@@ -1,0 +1,257 @@
+.services {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+.label {
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--orange-text);
+  margin-bottom: 16px;
+}
+.title {
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1.01923;
+  color: var(--text);
+}
+.accent {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  color: var(--orange-action);
+}
+
+.dot {
+  font-family: "Manuale", serif;
+  color: var(--orange-brand);
+}
+.list {
+  margin: 0;
+  padding: 0;
+}
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 128px minmax(0, 1fr) 360px;
+  align-items: center;
+  column-gap: 64px;
+  padding: 36px 0;
+}
+.item::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(169, 157, 143, 0) 0%,
+    rgba(169, 157, 143, 0.55) 15%,
+    rgba(169, 157, 143, 0.55) 85%,
+    rgba(169, 157, 143, 0)
+  );
+}
+.number {
+  font-size: 100px;
+  font-weight: 600;
+  line-height: 0.53;
+  color: var(--text);
+  opacity: 0.2;
+  transition: opacity 0.6s ease;
+}
+.numberDot {
+  font-family: var(--font-manuale), serif;
+  color: var(--orange-brand);
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.itemTitle {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.itemText {
+  margin: 0;
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text);
+}
+.art {
+  position: relative;
+  justify-self: start;
+}
+
+.image {
+  display: block;
+  max-width: none;
+}
+
+.imageHover {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.fade .image {
+  transition: opacity 0.3s ease;
+}
+
+.fade .imageHover {
+  opacity: 0;
+}
+
+.wipe .imageHover {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 2s ease;
+}
+.ripple {
+  --r1: 0px;
+  --r2: 0px;
+  --r3: 0px;
+  --soft: 16px;
+  transition:
+    --r1 1.8s cubic-bezier(0.25, 0.1, 0.25, 1),
+    --r2 1.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0.3s,
+    --r3 1.8s cubic-bezier(0.25, 0.1, 0.25, 1) 0.6s;
+}
+
+/* hover-картинка видна всередині кіл */
+.ripple .imageHover {
+  -webkit-mask-image:
+    radial-gradient(
+      circle at 12% 83%,
+      #000 var(--r1),
+      transparent calc(var(--r1) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 50% 83%,
+      #000 var(--r2),
+      transparent calc(var(--r2) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 88% 56%,
+      #000 var(--r3),
+      transparent calc(var(--r3) + var(--soft))
+    );
+  mask-image:
+    radial-gradient(
+      circle at 12% 83%,
+      #000 var(--r1),
+      transparent calc(var(--r1) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 50% 83%,
+      #000 var(--r2),
+      transparent calc(var(--r2) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 88% 56%,
+      #000 var(--r3),
+      transparent calc(var(--r3) + var(--soft))
+    );
+}
+
+/* базова картинка видна ПОЗА колами */
+.ripple .image:first-child {
+  -webkit-mask-image:
+    radial-gradient(
+      circle at 12% 83%,
+      transparent var(--r1),
+      #000 calc(var(--r1) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 50% 83%,
+      transparent var(--r2),
+      #000 calc(var(--r2) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 88% 56%,
+      transparent var(--r3),
+      #000 calc(var(--r3) + var(--soft))
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(
+      circle at 12% 83%,
+      transparent var(--r1),
+      #000 calc(var(--r1) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 50% 83%,
+      transparent var(--r2),
+      #000 calc(var(--r2) + var(--soft))
+    ),
+    radial-gradient(
+      circle at 88% 56%,
+      transparent var(--r3),
+      #000 calc(var(--r3) + var(--soft))
+    );
+  mask-composite: intersect;
+}
+@media (hover: hover) {
+  .item:hover .number {
+    opacity: 1;
+  }
+  .item:hover .fade .image:first-child {
+    opacity: 0;
+  }
+  .item:hover .fade .imageHover {
+    opacity: 1;
+  }
+
+  .item:hover .wipe .imageHover {
+    clip-path: inset(0 0 0 0);
+  }
+
+  .item:hover .ripple {
+    --r1: 220px;
+    --r2: 220px;
+    --r3: 220px;
+  }
+}
+.collab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 83px 0;
+}
+.collab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(169, 157, 143, 0) 0%,
+    rgba(169, 157, 143, 0.55) 15%,
+    rgba(169, 157, 143, 0.55) 85%,
+    rgba(169, 157, 143, 0)
+  );
+}
+.collabTitle {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+.collabTags {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 2.2;
+  text-transform: uppercase;
+  color: var(--orange-text);
+}
