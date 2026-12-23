@@ -1,12 +1,12 @@
 .contact {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr 762px;
-  column-gap: 64px;
+  grid-template-columns: 1fr 755px;
+  column-gap: 37px;
   align-items: start;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 48px 64px 78px;
+  padding: 56px 64px 78px;
 }
 .contact::after {
   content: "";
@@ -33,10 +33,10 @@
 }
 
 .title {
-  margin: 16px 0 16px;
+  margin: 24px 0 24px;
   font-size: 52px;
   font-weight: 800;
-  line-height: 1.1;
+  line-height: 1;
   color: var(--text);
 }
 
@@ -59,64 +59,165 @@
 }
 
 .links {
-  margin: 16px 0 0;
+  margin: 18px 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 .links a {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  line-height: 1.4;
   font-size: 24px;
   color: var(--text);
 }
-
-.links a:hover {
-  color: var(--orange-brand);
-}
-
-/* ---------- форма ---------- */
 
 .form {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  padding: 24px;
+  padding: 5px 32px 32px;
   border-radius: 24px;
+  box-shadow:
+    0 1px 4px 0 rgba(12, 12, 13, 0.05),
+    0 1px 4px 0 rgba(12, 12, 13, 0.1);
   background-color: rgba(255, 255, 255, 0.6);
 }
 
 .row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  margin: 27px 0 31px;
+  gap: 26px;
 }
 
 .field {
   width: 100%;
   padding: 16px 24px;
-  border: 1px solid #f2c5b0;
+  border: 1px solid rgba(184, 58, 8, 0.5);
   border-radius: 24px;
-  background-color: #fff;
+  background: rgba(255, 255, 255, 0.95);
   font: inherit;
-  font-size: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  height: 61px;
+  color: rgba(17, 17, 17, 0.6);
+  box-shadow:
+    0 1px 4px 0 rgba(12, 12, 13, 0.05),
+    0 1px 4px 0 rgba(12, 12, 13, 0.1);
+}
+
+.field:focus,
+.field:focus-visible {
+  outline: none;
+  border-color: var(--pressed);
+}
+
+.field:hover {
+  border-color: var(--orange-text);
+}
+
+.selectLabel {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--text);
 }
 
-.field:focus-visible {
-  outline: 2px solid var(--orange-brand);
+.select {
+  border: 1px solid #f2c5b0;
+  border-radius: 24px;
+  background-color: #fff;
+  transition: border-color 0.2s ease;
 }
 
-select.field {
-  appearance: none;
+.select:hover,
+.selectOpen {
+  border-color: var(--pressed);
+}
+
+.selectError {
+  border-color: #e5484d;
+}
+
+.selectButton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 24px;
+  background: none;
+  font: inherit;
+  font-size: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.selectButton:focus-visible {
+  outline: 2px solid var(--orange-brand);
+  outline-offset: -2px;
+}
+
+.selectPlaceholder {
+  color: #757575;
+}
+
+.selectValue {
+  color: var(--text);
+}
+
+.chevron {
+  flex-shrink: 0;
+  color: var(--orange-text);
+  transition: transform 0.2s ease;
+}
+
+.selectOpen .chevron {
+  transform: rotate(180deg);
+}
+
+.selectList {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 24px 16px;
+  list-style: none;
+  border-top: 1px solid rgba(169, 157, 143, 0.3);
+}
+
+.option {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: left;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.option:hover {
+  color: var(--orange-brand);
+}
+
+.optionActive {
+  font-weight: 700;
+  color: var(--orange-text);
 }
 
 .textarea {
-  min-height: 190px;
+  min-height: 202px;
   resize: vertical;
 }
 
@@ -124,21 +225,27 @@ select.field {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 16px;
+  padding: 12px 16px;
   border: none;
-  border-radius: 999px;
+  border-radius: 30px;
   background-color: var(--orange-action);
-  color: #fff;
+  box-shadow:
+    0 1px 4px 0 rgba(12, 12, 13, 0.05),
+    0 1px 4px 0 rgba(12, 12, 13, 0.1);
+  background: var(--orange-action);
+  color: var(--white);
   font: inherit;
   font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
   cursor: pointer;
 }
 
 .send:hover {
-  background-color: var(--orange-brand);
+  background-color: var(--orange-hover);
+}
+.send:active {
+  background-color: var(--orange-text);
 }
 
 .srOnly {
@@ -148,4 +255,94 @@ select.field {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .contact {
+    display: block;
+    padding: 32px 20px 0;
+  }
+
+  .label,
+  .find {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .title {
+    margin: 14px 0 24px;
+    font-size: 32px;
+    line-height: 1.125;
+  }
+
+  .text {
+    margin: 0 0 32px;
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .links {
+    margin: 21px 0 0;
+    gap: 24px;
+  }
+
+  .links a {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  /* ---------- форма ---------- */
+
+  .form {
+    margin-top: 16px;
+    padding: 12px;
+    gap: 12px;
+    border-radius: 16px;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .field {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+
+  .textarea {
+    height: 119px;
+    min-height: 119px;
+    padding: 12px 16px;
+  }
+
+  .selectButton {
+    padding: 12px 16px;
+    font-size: 16px;
+  }
+
+  .select {
+    border-radius: 16px;
+  }
+
+  .selectList {
+    padding: 8px 16px 12px;
+    gap: 10px;
+  }
+
+  .option {
+    font-size: 16px;
+  }
+
+  .chevron {
+    width: 16px;
+    height: 16px;
+  }
+
+  .send {
+    height: 44px;
+    padding: 0;
+    font-size: 16px;
+  }
 }

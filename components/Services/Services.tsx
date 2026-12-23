@@ -31,7 +31,13 @@ export default async function Services() {
 
             <div className={css.info}>
               <h3 className={css.itemTitle}>{t(`${item.key}.title`)}</h3>
-              <p className={css.itemText}>{t(`${item.key}.text`)}</p>
+              <ul className={css.itemText}>
+                {t(`${item.key}.text`)
+                  .split(" · ")
+                  .map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+              </ul>
             </div>
 
             <div className={`${css.art} ${css[item.effect]}`}>
@@ -56,7 +62,13 @@ export default async function Services() {
 
       <div className={css.collab}>
         <p className={css.collabTitle}>{t("collabTitle")}</p>
-        <p className={css.collabTags}>{t("collabTags")}</p>
+        <ul className={css.collabTags}>
+          {t("collabTags")
+            .split(" · ")
+            .map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+        </ul>
       </div>
     </section>
   );

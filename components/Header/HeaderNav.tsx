@@ -14,6 +14,23 @@ export default function HeaderNav({ links, ctaLabel }: Props) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  const handleAnchorClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    close();
+
+    if (href.startsWith("/#")) {
+      const targetId = href.slice(2);
+      const element = document.getElementById(targetId);
+
+      if (element) {
+        e.preventDefault();
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  };
+
   return (
     <>
       <button
@@ -32,14 +49,22 @@ export default function HeaderNav({ links, ctaLabel }: Props) {
         <ul className={css.list}>
           {links.map(({ href, label }) => (
             <li key={href}>
-              <Link href={href} className={css.link} onClick={close}>
+              <a
+                href={href}
+                className={css.link}
+                onClick={(e) => handleAnchorClick(e, href)}
+              >
                 {label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
 
-        <Link href="/#contact" className={css.cta} onClick={close}>
+        <Link
+          href="/#contact"
+          className={css.cta}
+          onClick={(e) => handleAnchorClick(e, "/#contact")}
+        >
           {ctaLabel}
         </Link>
 

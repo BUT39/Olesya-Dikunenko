@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
+import ContactSelect from "./ContactSelect";
 import css from "./Contact.module.css";
 
 type Props = {
@@ -15,8 +17,15 @@ type Props = {
 };
 
 export default function ContactForm({ labels, types }: Props) {
+  const [type, setType] = useState("");
+  const [typeError, setTypeError] = useState(false);
+
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!type) {
+      setTypeError(true);
+      return;
+    }
     // тут пізніше буде відправка (поки це заглушка)
   }
 
@@ -47,25 +56,17 @@ export default function ContactForm({ labels, types }: Props) {
         />
       </div>
 
-      <label className={css.srOnly} htmlFor="type">
-        {labels.type}
-      </label>
-      <select
-        id="type"
+      <ContactSelect
         name="type"
-        defaultValue=""
-        required
-        className={css.field}
-      >
-        <option value="" disabled>
-          {labels.type}
-        </option>
-        {types.map((type) => (
-          <option key={type} value={type}>
-            {type}
-          </option>
-        ))}
-      </select>
+        label={labels.type}
+        options={types}
+        value={type}
+        error={typeError}
+        onChange={(v) => {
+          setType(v);
+          setTypeError(false);
+        }}
+      />
 
       <label className={css.srOnly} htmlFor="message">
         {labels.message}
@@ -80,7 +81,7 @@ export default function ContactForm({ labels, types }: Props) {
 
       <button type="submit" className={css.send}>
         {labels.send}
-        <Image src="/icons/arrow.svg" alt="" width={16} height={16} />
+        <Image src="/icons/arrow.svg" alt="" width={24} height={24} />
       </button>
     </form>
   );
